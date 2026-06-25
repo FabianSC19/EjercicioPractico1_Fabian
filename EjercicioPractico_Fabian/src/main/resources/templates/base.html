@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title th:replace="${title} ?: ~{}">Gimnasio Fitness</title>
+    <link rel="stylesheet" th:href="@{/static.css/style.css}">
+</head>
+<body>
+<header th:fragment="header">
+    <div class="header">
+        <h1>Gimnasio Fitness</h1>
+        <p>Tu salud, nuestra prioridad</p>
+    </div>
+</header>
+
+<nav th:fragment="navbar">
+    <ul>
+        <li><a th:href="@{/}">Inicio</a></li>
+        <li><a th:href="@{/categoria/listado}">Categorías</a></li>
+        <li><a th:href="@{/servicio/listado}">Clases</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+    </ul>
+</nav>
+
+<footer th:fragment="footer">
+    <div class="footer">
+        <p>&copy; 2026 Gimnasio Fitness. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+</body>
+</html>
+

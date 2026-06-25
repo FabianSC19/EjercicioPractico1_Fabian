@@ -1,0 +1,69 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.EjercicioPractico1.demo.Domain;
+
+import jakarta.persistence.*;
+import java.time.LocalDate;
+
+@Entity
+@Table(name = "reserva")
+public class Reserva {
+    
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+    
+    @Column(name = "nombre_cliente", nullable = false)
+    private String nombreCliente;
+    
+    @Column(name = "fecha", nullable = false)
+    private LocalDate fecha;
+    
+    @ManyToOne
+    @JoinColumn(name = "servicio_id", nullable = false)
+    private Servicio servicio;
+
+    public Reserva() {
+    }
+
+    public Reserva(Integer id, String nombreCliente, LocalDate fecha, Servicio servicio){
+        this.id = id;
+        this.nombreCliente = nombreCliente;
+        this.fecha = fecha;
+        this.servicio = servicio;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public String getNombreCliente() {
+        return nombreCliente;
+    }
+
+    public void setNombreCliente(String nombreCliente) {
+        this.nombreCliente = nombreCliente;
+    }
+
+    public LocalDate getFecha() {
+        return fecha;
+    }
+
+    public void setFecha(LocalDate fecha) {
+        this.fecha = fecha;
+    }
+
+    public Servicio getServicio() {
+        return servicio;
+    }
+
+    public void setServicio(Servicio servicio) {
+        this.servicio = servicio;
+    }
+}

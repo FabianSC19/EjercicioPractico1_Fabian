@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Clases / Servicios - Gimnasio Fitness</title>
+    <link rel="stylesheet" th:href="@{/static.css/style.css}">
+</head>
+<body>
+
+<div th:replace="base :: header"></div>
+<div th:replace="base :: navbar"></div>
+
+<main>
+    <h2>Clases / Servicios</h2>
+
+    <p>
+        <a th:href="@{/servicio/nuevo}">Nuevo servicio</a>
+    </p>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Categoría</th>
+        </tr>
+        <tr th:each="serv : ${servicios}">
+            <td th:text="${serv.id}"></td>
+            <td th:text="${serv.nombre}"></td>
+            <td th:text="${serv.precio}"></td>
+            <td th:text="${serv.categoria.nombre}"></td>
+        </tr>
+    </table>
+</main>
+
+<div th:replace="base :: footer"></div>
+</body>
+</html>

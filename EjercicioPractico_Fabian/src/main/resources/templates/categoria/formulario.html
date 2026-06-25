@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Categoría - Gimnasio Fitness</title>
+    <link rel="stylesheet" th:href="@{/static.css/style.css}">
+</head>
+<body>
+
+<div th:replace="base :: header"></div>
+<div th:replace="base :: navbar"></div>
+
+<main>
+    <h2 th:text="${categoria.id} == null ? 'Nueva categoría' : 'Editar categoría'"></h2>
+
+    <form th:action="@{/categoria/guardar}" th:object="${categoria}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <div>
+            <label for="nombre">Nombre:</label><br>
+            <input type="text" id="nombre" th:field="*{nombre}" required>
+        </div>
+
+        <button type="submit">Guardar</button>
+        <a th:href="@{/categoria/listado}">Cancelar</a>
+    </form>
+</main>
+
+<div th:replace="base :: footer"></div>
+</body>
+</html>

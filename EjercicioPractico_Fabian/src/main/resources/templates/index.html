@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio - Gimnasio Fitness</title>
+    <link rel="stylesheet" th:href="@{/static.css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{base :: header}"></div>
+<div th:replace="~{base :: navbar}"></div>
+
+<main>
+    <!-- Sección promocional fija -->
+    <section>
+        <h2>Clase Destacada: CrossFit</h2>
+        <p>
+            Entrenamiento de alta intensidad que combina fuerza, resistencia y técnica.
+            Mejora tu condición física general con rutinas dinámicas y desafiantes.
+        </p>
+
+        <div style="margin-top: 1rem;">
+            <iframe width="560" height="315"
+                    src="https://www.youtube.com/watch?v=8cPQpSS8Tt4&t=3s"
+                    title="Rutina de CrossFit"
+                    frameborder="0"
+                    allowfullscreen>
+            </iframe>
+        </div>
+    </section>
+
+    <!-- Lista dinámica de clases desde la BD -->
+    <section style="margin-top:2rem;">
+        <h3>Otras clases disponibles</h3>
+        <ul>
+            <li th:each="s : ${servicios}"
+                th:text="${s.nombre} + ' - $' + ${s.precio}">
+                Clase
+            </li>
+        </ul>
+    </section>
+
+    <section id="contacto" style="margin-top:2rem;">
+        <h2>Contacto / Quejas y Sugerencias</h2>
+        <form th:action="@{/contacto/enviar}" method="post">
+            <div>
+                <label for="nombre">Nombre:</label><br>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+
+            <div>
+                <label for="correo">Correo electrónico:</label><br>
+                <input type="email" id="correo" name="correo" required>
+            </div>
+
+            <div>
+                <label for="mensaje">Mensaje:</label><br>
+                <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+            </div>
+
+            <button type="submit">Enviar</button>
+        </form>
+    </section>
+</main>
+
+<div th:replace="base :: footer"></div>
+
+</body>
+</html>
